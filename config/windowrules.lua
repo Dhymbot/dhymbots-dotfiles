@@ -11,6 +11,22 @@ hl.window_rule({
     size              = { "max(monitor_w, monitor_h)*0.25", "min(monitor_w, monitor_h)*0.25" },
     pin               = true,
 })
+hl.window_rule({
+    match             = { title = "Demonio de KDE Connect" },
+    float             = true,
+    keep_aspect_ratio = true,
+    size              = { "max(monitor_w, monitor_h)", "min(monitor_w, monitor_h)" },
+    pin               = true,
+    opacity = "1 override",
+    opaque = false,
+    --force_rgbx = true,
+    no_blur = true,
+    --xray = false,
+    --persistent_size = true,
+    no_initial_focus = true,
+    monitor = "HDMI-A-1",
+    no_shadow = true
+})
 
 -- Gaming
 local gamingApps = "^(steam_app.*|gamescope)$"
@@ -20,6 +36,7 @@ hl.window_rule({ match = { content = "game" }, workspace = gamingWorkspace })
 hl.window_rule({ match = { xdg_tag = "^(.*game.*)$" }, workspace = gamingWorkspace, fullscreen_state = 2, content = "game", sync_fullscreen = true })
 hl.window_rule({ match = { class = gamingApps }, workspace = gamingWorkspace })
 hl.window_rule({ match = { class = "^(steam)$", title = "^(Friends List)$" }, float = true })
+hl.window_rule({ match = { class = "firefox", title = "Firefox - Choose a profile"}, float = true})
 hl.window_rule({ match = { class = "^(steam)$", title = "^(Launching\\.{3})$" }, float = true, center = true, workspace = gamingWorkspace })
 hl.window_rule({
     match = {

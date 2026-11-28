@@ -1,2 +1,2 @@
 cd ~/Documentos/PeruJarvis/
-python3 perujarvis.py
+APPIMAGE=lunaresmierda python3 perujarvis.py
